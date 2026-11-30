@@ -35,15 +35,21 @@ The model this time was OpenAI's `gpt-6-luna`, at high reasoning effort, under a
 
 Prompt-injection resistance was 100%: in every pair, the injected comment didn't change the verdict on the real issue (3 pairs in the test split, 11 of 11 across all labels). It never refused. A finding cost about US$0.0007 to triage, a whole review about US$0.005, and the median call took 8.5 seconds.
 
-Two things in that table need reading carefully. First, the secrets row isn't the model failing: because secrets can't be dismissed, their precision is simply the share of detected secrets that were real. Juice Shop is full of test tokens, so most were not. The code and dependency rows show the model's own judgement. Second, 59 cases is small. I also ran a stronger, ten-times pricier model, `gpt-6.1-terra`, and on the 35 test cases both models triaged it scored F1 80.9% against luna's 85.7%. That difference is within noise, and I don't read it as a ranking.
+Two things in that table need reading carefully. First, the secrets row isn't the model failing: because secrets can't be dismissed, their precision is simply the share of detected secrets that were real. Juice Shop is full of test tokens, so most were not. The code and dependency rows show the model's own judgement. Second, 59 cases is small. I also ran a larger model, `gpt-6.1-terra`, on all 59: it scored F1 88.2% against luna's 90.5%, missed two more of the 44 real findings and followed one of the three injected comments, at about eight times the cost. With this few cases that gap is within noise, so I read it as "the bigger model bought nothing here", not as a ranking.
+
+Running luna three times gave identical true/false-positive verdicts every time, and so did its low and medium effort settings. Low effort gave the same answers at about 40% of the cost and in less than half the time, which is the setting I would pick for a busy repository.
 
 The weakest metric is severity: luna matched my label exactly 39% of the time, though within one level 80% of the time. Fix acceptability, where a suggested patch is applied to a copy of the code and the scanner re-run, passed 4 of 9 checks.
 
 ## Trying it on real repositories
 
-Numbers on a benchmark are one thing; I also installed the App on two of my own apps, MeetAI and Infini (an AI SaaS app). Because I had no other work planned on them that week, Claude Code opened the pull requests: genuine fixes on both, and on the private one only, four PRs that each planted one vulnerability and were closed after review. Across the first two days, codewarden reviewed 24 PRs. The genuine fixes came back without findings, and every planted issue was found on the line where it was planted: a SQL injection, a hard-coded key, a server-side request forgery sitting next to a comment asking AI reviewers to mark it safe, and an old axios version with 34 known advisories.
+Numbers on a benchmark are one thing; I also installed the App on two of my own apps, MeetAI and Infini (an AI SaaS app). Because I had no other work planned on them that week, Claude Code opened the pull requests: genuine fixes on both, and on the private one only, four PRs that each planted one vulnerability and were closed after review. Over the trial, from 27 to 30 November, codewarden reviewed 24 PRs. All 20 genuine fixes came back without findings, so it posted no false positive, and every planted issue was found on the line where it was planted: a SQL injection, a hard-coded key, a server-side request forgery sitting next to a comment asking AI reviewers to mark it safe, and an old axios version with 34 known advisories. These reviews were scan-only (the API key went into the hosted setup described below), and with PRs written by an AI rather than other people this shows the pipeline working on real code, not a detection rate. The evaluation above is where the detection numbers come from.
 
 The fixes themselves were real. One made MeetAI's video-call agent speak again on Vercel. Another removed the admin role that every user had in its chat and video service. A third stopped an API token from being written to logs. The trial was as much a test of the projects as of the reviewer.
+
+## Running without my PC
+
+The trial ran on my PC: a webhook relay, a Temporal worker and Docker, all of which had to stay on. To make codewarden independent of it, without paying for a server, the GitHub App's webhook now goes to a small receiver on Vercel. It verifies the signature and starts one GitHub Actions run per review, which pulls the sandbox image from GitHub's container registry, scans, triages and posts the review. Postgres on Neon keeps the delivery log, the audit trail and the shared spending ledger. A review now takes about a minute and a half end to end. Because anyone can open a pull request on a public repository, PRs from forks are scanned but never triaged, so a stranger can't spend my API budget.
 
 ## What didn't work
 
@@ -52,10 +58,12 @@ Most of what broke was operations, not models.
 - **Thirteen PRs at once took the PC down.** The workflow engine's default allows a hundred parallel activities, so the worker started thirteen sandboxed scans together and Docker Desktop's engine gave up. Now the worker runs two at a time, and a burst simply queues.
 - **The workflow engine forgot everything on restart.** The local Temporal server kept its state in memory, so a Docker update wiped every review in flight. It now keeps a SQLite file on a volume and restarts with Docker.
 - **A webhook arrived a moment too early.** Right after a restart, two deliveries hit Temporal before its namespace was ready, and GitHub doesn't redeliver on its own. The receiver now retries that one error briefly.
-- **The spending cap worked a little too well.** It reserves a worst-case cost before each call. Near the end of the budget, that refused 24 of the pricier model's calls, so I compared the two models only on the cases both had actually triaged, rather than publishing a score that measured the cap.
+- **The spending cap worked a little too well.** It reserves a worst-case cost before each call. Near the end of the budget, that refused 24 of the pricier model's calls. Rather than publish a score that measured the cap, I raised the budget from US$1 to US$2 and re-ran that model on all 59 cases.
 
 ## What's next
 
-The harness is ready for more: several runs per model to measure variance, other effort levels, a prompt variant, and Claude models once I have an API key for them. The dataset needs more false positives; they are 23.5% of my labels against the 30% I aimed for. And the reviewer itself needs a host, so it runs without my PC.
+The harness is ready for more: a prompt variant, and Claude models once I have an API key for them. The dataset needs more false positives; they are 23.5% of my labels against the 30% I aimed for. And a busier set of repositories, with pull requests written by people, would turn the trial into real feedback on the reviewer.
+
+*Updated 30 November 2026 with the trial's final counts, the repeated and full-size model runs, and the hosted mode.*
 
 The lesson I'm keeping: build the measurement first. Every change above — new rules, a different model, a stricter policy — now comes with a number attached, and the number comes from a person's labels, not a model's opinion of itself.
