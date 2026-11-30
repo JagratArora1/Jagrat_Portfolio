@@ -289,7 +289,7 @@ import {
         { name: "neondb", color: "pink-text-gradient" },
       ],
       image: logo2,
-      live_link: "https://meetai-mu.vercel.app/",
+      live_link: "https://meetai.jagratarora.com/",
       source_code_link: "https://github.com/JagratArora1/meetai",
     },
     {
@@ -317,7 +317,7 @@ import {
         { name: "prisma", color: "pink-text-gradient" },
       ],
       image: logo1,
-      live_link: "https://ai-saas-platform-liard.vercel.app/",
+      live_link: "https://infini.jagratarora.com/",
       source_code_link: "https://github.com/JagratArora1/ai-saas-platform",
     },
   ];
