@@ -20,9 +20,10 @@ Jagrat Arora is a full-stack software developer based in Faridabad, Haryana, Ind
 
 ## Work at Quikkred
 
-Jagrat leads all of these projects and oversees Quikkred's entire loan disbursement process.
+Jagrat leads these projects, is the largest contributor to Fluxusforge, and oversees Quikkred's entire loan disbursement process.
 
 - **Website, CRM and backend:** leads the quikkred.in website, the loan management CRM (React 19, TypeScript) and the multi-tenant lending backend (Fastify, Kysely), covering disbursal, bank payment files, PhonePe e-mandates, credit-bureau reporting, permission controls and OCR receipt capture.
+- **Fluxusforge Lending Cloud:** the largest contributor to Quikkred's multi-tenant, white-label lending platform, where each client gets its own branded website, borrower app, lender CRM and lending engine on its own domain and databases; works mainly on the lending engine API (Fastify, TypeScript), the third-party integrations layer, the CRM and the security documentation.
 - **Quikkred Connect:** leads the React Native (Expo) app for retail lending partners and built most of it, including PhonePe and PayU payments over UPI, biometric app lock, push notifications and live support chat.
 - **VIKAM:** leads the money and rewards app for India; upgraded it to Expo SDK 54 with support for 10 languages and hardened its OTP sign-in.
 - **Finvox:** leads Quikkred's end-to-end encrypted team chat for web and mobile, with MLS group encryption, HPKE device linking, encrypted attachments, read receipts, tenant isolation using PostgreSQL row-level security, and LiveKit voice and video calls.
@@ -36,9 +37,10 @@ Jagrat leads all of these projects and oversees Quikkred's entire loan disbursem
 
 ## Projects
 
-Work projects, all led by Jagrat at Quikkred (private code):
+Work projects at Quikkred (private code):
 
 - **Quikkred CRM and lending platform:** the loan management CRM, lending backend and website. [quikkred.in](https://www.quikkred.in/)
+- **Fluxusforge Lending Cloud:** a multi-tenant, white-label lending platform; Jagrat is its largest contributor.
 - **VIKAM:** a money and rewards app for India in more than 10 languages. [vikam.io](https://vikam.io/)
 - **Quikkred Connect:** the React Native app for Quikkred's retail lending partners.
 - **Finvox:** an end-to-end encrypted team chat for web and mobile.
@@ -62,7 +64,7 @@ Jagrat Arora is a full-stack software developer from Faridabad, India, who works
 
 ### What does Jagrat Arora work on?
 
-At Quikkred, Jagrat Arora leads, in order of priority, the quikkred.in website, loan management CRM and lending backend; Quikkred Connect, a React Native app for lending partners; VIKAM, a money and rewards app; and Finvox, an end-to-end encrypted team chat. Jagrat also oversees Quikkred's entire loan disbursement process.
+At Quikkred, Jagrat Arora leads, in order of priority, the quikkred.in website, loan management CRM and lending backend; Quikkred Connect, a React Native app for lending partners; VIKAM, a money and rewards app; and Finvox, an end-to-end encrypted team chat. Jagrat is also the largest contributor to Fluxusforge Lending Cloud, Quikkred's multi-tenant, white-label lending platform, and oversees Quikkred's entire loan disbursement process.
 
 ### Where is Jagrat Arora based?
 

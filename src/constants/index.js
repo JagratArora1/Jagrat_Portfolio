@@ -136,6 +136,7 @@ import {
       points: [
         "Lead all of Quikkred's product development, from the website, loan management CRM and backend to Quikkred Connect, VIKAM and Finvox, and oversee the company's entire loan disbursement process.",
         "Website, CRM and backend: lead the quikkred.in website, the loan management CRM (React 19, TypeScript) and the multi-tenant lending backend (Fastify, Kysely), covering disbursal, bank payment files, PhonePe e-mandates, credit-bureau reporting, permission controls and OCR receipt capture.",
+        "Fluxusforge Lending Cloud: the largest contributor to Quikkred's multi-tenant, white-label lending platform, where each client gets its own branded website, borrower app, lender CRM and lending engine on its own domain and databases; worked mainly on the lending engine API (Fastify, TypeScript), the third-party integrations layer, the CRM and the security documentation.",
         "Quikkred Connect: lead the React Native (Expo) app for retail lending partners and built most of it, including PhonePe and PayU payments over UPI, biometric app lock, push notifications and live support chat.",
         "VIKAM: lead the money and rewards app for India; upgraded it to Expo SDK 54 with support for 10 languages and hardened its OTP sign-in.",
         "Finvox: lead the end-to-end encrypted team chat for web and mobile, with MLS group encryption, HPKE device linking, encrypted attachments, tenant isolation using PostgreSQL row-level security, and LiveKit voice and video calls.",
