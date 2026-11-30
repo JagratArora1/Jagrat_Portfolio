@@ -268,13 +268,15 @@ import {
       type: "personal",
       name: "codewarden: AI Security Reviewer",
       description:
-        "A GitHub App that reviews pull requests for security issues: Semgrep, gitleaks and OSV-Scanner run in a locked-down Docker sandbox, a durable Temporal workflow posts one review per commit, and Claude triage is built in as schema-validated output. Also a CLI and an MCP server, with an eval harness on OWASP Juice Shop and NodeGoat.",
+        "A GitHub App that reviews pull requests for security issues: Semgrep, gitleaks and OSV-Scanner run in a locked-down Docker sandbox, a model triages every finding as schema-validated output, and one review is posted per commit. Hosted on Vercel and GitHub Actions, measured at F1 90.5% on hand-labelled findings from OWASP Juice Shop and NodeGoat. Also a CLI and an MCP server.",
       tags: [
         { name: "typescript", color: "blue-text-gradient" },
         { name: "temporal", color: "green-text-gradient" },
         { name: "docker", color: "pink-text-gradient" },
       ],
       image: codewarden,
+      live_link: "https://codewarden.jagratarora.com/",
+      source_code_link: "https://github.com/JagratArora1/codewarden",
     },
     {
       type: "personal",
@@ -301,6 +303,7 @@ import {
         { name: "tailwind", color: "pink-text-gradient" },
       ],
       image: portfolio,
+      live_link: "https://www.jagratarora.com/",
       source_code_link: "https://github.com/JagratArora1/Jagrat_Portfolio",
     },
     {
@@ -315,6 +318,7 @@ import {
       ],
       image: logo1,
       live_link: "https://ai-saas-platform-liard.vercel.app/",
+      source_code_link: "https://github.com/JagratArora1/ai-saas-platform",
     },
   ];
 
