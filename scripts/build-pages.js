@@ -107,7 +107,7 @@ a{color:var(--link)}a:hover{color:var(--heading)}
 .site-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .site-header .wrap{max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0;color:var(--heading);font-weight:700;font-size:18px;text-decoration:none}
-.brand img{width:34px;height:34px;border-radius:8px}
+.brand img{width:34px;height:34px;border-radius:50%}
 .header-right{display:flex;align-items:center;gap:28px}
 .site-nav{display:flex;gap:24px;font-size:15px}
 .site-nav a{color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}
@@ -197,7 +197,8 @@ function page({ title, description, canonical, ogType, head = '', body, current 
 <meta name="author" content="Jagrat Arora">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${canonical}">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
