@@ -230,7 +230,7 @@ ${head}
 ${body}
 <footer class="site-footer"><div class="wrap">
 <span>© ${new Date().getFullYear()} Jagrat Arora</span>
-<nav aria-label="Profiles"><a href="/">Portfolio</a><a href="/about">About Jagrat</a><a href="https://www.linkedin.com/in/jagrat-arora-0b923024b/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/JagratArora1" rel="me noopener" target="_blank">GitHub</a></nav>
+<nav aria-label="Profiles"><a href="/">Portfolio</a><a href="/about">About Jagrat</a><a href="https://www.linkedin.com/in/jagratarora/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/JagratArora1" rel="me noopener" target="_blank">GitHub</a></nav>
 </div></footer>
 <script src="/blog/theme.js" defer></script>
 </body>
@@ -404,7 +404,7 @@ fs.writeFileSync(
           description: plainText(aboutIntro),
           worksFor: { '@type': 'Organization', name: 'Quikkred', url: 'https://www.quikkred.in/' },
           homeLocation: { '@type': 'Place', name: 'Faridabad, Haryana, India' },
-          sameAs: ['https://www.linkedin.com/in/jagrat-arora-0b923024b/', 'https://github.com/JagratArora1'],
+          sameAs: ['https://www.linkedin.com/in/jagratarora/', 'https://github.com/JagratArora1'],
         },
         {
           '@type': 'FAQPage',

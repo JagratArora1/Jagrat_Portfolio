@@ -328,7 +328,7 @@ import {
   const socialLinks = [
     {
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/jagrat-arora-0b923024b/",
+      url: "https://www.linkedin.com/in/jagratarora/",
     },
     {
       name: "GitHub",

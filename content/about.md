@@ -1,7 +1,7 @@
 ---
 title: About Jagrat Arora – Full-Stack Software Developer in Faridabad, India
 description: Jagrat Arora is a full-stack software developer at Quikkred in Faridabad, India, building secure fintech products. Experience, projects, skills and FAQs.
-updated: 2026-11-23
+updated: 2026-12-07
 ---
 Jagrat Arora is a full-stack software developer based in Faridabad, Haryana, India. Since January 2026, Jagrat has worked at Quikkred, a digital lending platform in India, where Jagrat leads development of the website, loan management CRM and backend, the Quikkred Connect partner app, VIKAM and Finvox, and oversees the entire loan disbursement process. Jagrat builds secure fintech products for web and mobile with TypeScript, React, Next.js, React Native and Node.js, and writes about end-to-end encryption, security and AI.
 
@@ -15,7 +15,7 @@ Jagrat Arora is a full-stack software developer based in Faridabad, Haryana, Ind
 - **Focus:** secure fintech products, end-to-end encryption, web and mobile apps
 - **Main technologies:** TypeScript, React, Next.js, React Native (Expo), Node.js (Fastify), PostgreSQL, MongoDB, Redis, Docker
 - **Website:** [jagratarora.com](https://www.jagratarora.com/)
-- **LinkedIn:** [linkedin.com/in/jagrat-arora-0b923024b](https://www.linkedin.com/in/jagrat-arora-0b923024b/)
+- **LinkedIn:** [linkedin.com/in/jagratarora](https://www.linkedin.com/in/jagratarora/)
 - **GitHub:** [github.com/JagratArora1](https://github.com/JagratArora1)
 
 ## Work at Quikkred
@@ -80,4 +80,4 @@ Jagrat Arora writes about end-to-end encryption, the MLS protocol for encrypted 
 
 ### How can I contact Jagrat Arora?
 
-You can reach Jagrat Arora through the contact form at https://www.jagratarora.com/#contact or on LinkedIn at https://www.linkedin.com/in/jagrat-arora-0b923024b/.
+You can reach Jagrat Arora through the contact form at https://www.jagratarora.com/#contact or on LinkedIn at https://www.linkedin.com/in/jagratarora/.
