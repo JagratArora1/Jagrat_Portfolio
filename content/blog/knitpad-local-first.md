@@ -40,7 +40,7 @@ Every number below comes from a results file in the repository, with the machine
 | --- | --- |
 | Remote edit latency, localhost, 1,000 edits | p50 1.578 ms, p95 3.162 ms |
 | Same, 50 clients all editing at once | p95 88.9 ms (2 clients: 5.1 ms) |
-| Remote edit latency, deployed, browser to browser | not measured yet |
+| Remote edit latency, live site, browser to browser | p50 356.7 ms, p95 468.5 ms |
 | Catching up after 2,000 missed edits | p50 107.9 ms, p95 218.2 ms |
 | A 1,000-block note: open, keystroke p95 | 681 ms median, 23.3 ms |
 | A 10,000-block note: open, keystroke p95 | 2.56 s median, 134.7 ms |
@@ -58,7 +58,9 @@ I measured WebGPU too. On this laptop's integrated GPU it only won on long batch
 
 ## Deploying it
 
-The sync server runs on one Fly.io machine in Virginia, and it stops when nobody is connected. A second machine would split the people editing one document between two servers, which would need a shared message bus that a demo doesn't need. When the machine has been asleep, the first connection waits a few seconds; the client already retries, so this only slows the first sync. Accounts and documents are in Neon Postgres. The session cookie needs the API and the app on the same site, so the server has its own name under jagratarora.com rather than a fly.dev address.
+The sync server runs on one Fly.io machine in Virginia, and it stops when nobody is connected. A second machine would split the people editing one document between two servers, which would need a shared message bus that a demo doesn't need. When the machine has been asleep, the first connection waits a few seconds; the client already retries, so this only slows the first sync.
+
+A production test runs against the live site: two browsers sign in to a throwaway account, edit live, edit the same paragraph offline, reconnect and must end identical, and then the account deletes itself. Both browsers ran on my PC in India and the server is in Virginia, so each edit crossed that distance twice. That is why the median is 356.7 ms against 1.578 ms on localhost: the gap is distance, not the server. A machine nearer its users would close most of it. Accounts and documents are in Neon Postgres. The session cookie needs the API and the app on the same site, so the server has its own name under jagratarora.com rather than a fly.dev address.
 
 Deleting an account was harder than it looked. The obvious order, delete the rows and then disconnect everyone, brings the data back: an open document saves itself again when its last connection closes. So the server first stops saving that workspace's documents, then closes the connections. It waits until the documents have left memory and running saves have finished, and only then deletes them. A test deletes an account while a guest is still connected and checks that every row is gone.
 
