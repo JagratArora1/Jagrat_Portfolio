@@ -33,6 +33,7 @@ import quikkredCrm from "./projects/quikkred-crm.webp";
 import quikkredConnect from "./projects/quikkred-connect.webp";
 import portfolio from "./projects/portfolio.webp";
 import codewarden from "./projects/codewarden.svg";
+import knitpad from "./projects/knitpad.webp";
 
 // import meta from "./company/meta.png";
 // import shopify from "./company/shopify.png";
@@ -62,6 +63,7 @@ export {
   cybervidya,
   c,
   codewarden,
+  knitpad,
   logo1,
   logo,
   backend,

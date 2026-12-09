@@ -47,6 +47,7 @@ Work projects at Quikkred (private code):
 
 Personal projects:
 
+- **knitpad:** local-first collaborative notes and kanban boards that work fully offline and merge every device's edits with CRDTs (Yjs), with live cursors, share links, version history and on-device search. [Live site](https://knitpad.jagratarora.com/) · [Write-up](/blog/knitpad-local-first)
 - **codewarden:** an AI security reviewer for pull requests: scanners in a Docker sandbox, a model that triages every finding, and an evaluation on hand-labelled findings. [Live site](https://codewarden.jagratarora.com/) · [Source code](https://github.com/JagratArora1/codewarden) · [Write-up](/blog/codewarden-ai-security-reviewer)
 - **MeetAI:** users create their own AI agent and hold video meetings with it, built with Next.js. [Live site](https://meetai.jagratarora.com/) · [Source code](https://github.com/JagratArora1/meetai)
 - **Portfolio website:** this site, built with React 19 and three.js, with a blog and light and dark mode. [Live site](https://www.jagratarora.com/) · [Source code](https://github.com/JagratArora1/Jagrat_Portfolio)

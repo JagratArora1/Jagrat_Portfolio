@@ -68,7 +68,8 @@ function readPost(file) {
   const meta = {}
   for (const line of match[1].split('\n')) {
     const colon = line.indexOf(':')
-    if (colon > 0) meta[line.slice(0, colon).trim()] = line.slice(colon + 1).trim()
+    // A value may be quoted (YAML style) when it contains a colon; the quotes aren't part of it.
+    if (colon > 0) meta[line.slice(0, colon).trim()] = line.slice(colon + 1).trim().replace(/^"(.*)"$/, '$1')
   }
   for (const key of ['title', 'description', 'date', 'topic']) {
     if (!meta[key]) throw new Error(`build-pages: ${file} is missing "${key}"`)

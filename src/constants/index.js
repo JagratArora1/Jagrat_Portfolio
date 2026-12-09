@@ -26,6 +26,7 @@ import {
     quikkredConnect,
     portfolio,
     codewarden,
+    knitpad,
     logo1,
     logo2,
   } from "../assets";
@@ -264,6 +265,19 @@ import {
         { name: "react-native", color: "pink-text-gradient" },
       ],
       image: finvox,
+    },
+    {
+      type: "personal",
+      name: "knitpad: Local-first Collaborative Notes",
+      description:
+        "Notes and kanban boards that work fully offline as an installable PWA and merge every device's edits without conflicts: Yjs CRDTs in IndexedDB, synced through a Hocuspocus server on Fly.io with Postgres. Live cursors, share links, version history, per-user undo and on-device semantic search. Convergence proven by property tests and three-browser offline tests; zero axe violations in 26 states.",
+      tags: [
+        { name: "react", color: "blue-text-gradient" },
+        { name: "yjs-crdt", color: "green-text-gradient" },
+        { name: "pwa", color: "pink-text-gradient" },
+      ],
+      image: knitpad,
+      live_link: "https://knitpad.jagratarora.com/",
     },
     {
       type: "personal",
