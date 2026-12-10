@@ -272,7 +272,7 @@ import {
       type: "personal",
       name: "knitpad: Local-first Collaborative Notes",
       description:
-        "Notes and kanban boards that work fully offline as an installable PWA and merge every device's edits without conflicts: Yjs CRDTs in IndexedDB, synced through a Hocuspocus server on Fly.io with Postgres. Live cursors, share links, version history, per-user undo and on-device semantic search. Convergence proven by property tests and three-browser offline tests; zero axe violations in 26 states.",
+        "Notes and kanban boards that work fully offline as an installable PWA and merge every device's edits without conflicts: Yjs CRDTs in IndexedDB, synced through a Hocuspocus server on Fly.io with Postgres. Live cursors, share links, version history, per-user undo and on-device semantic search. Convergence proven by property tests and three-browser offline tests; zero axe violations in 26 states, and an NVDA screen-reader pass on the live site.",
       tags: [
         { name: "react", color: "blue-text-gradient" },
         { name: "yjs-crdt", color: "green-text-gradient" },

@@ -52,6 +52,7 @@ Every number below comes from a results file in the repository, with the machine
 | Search over 10,000 chunks, query embedding included | p95 93.3 ms |
 | Initial JavaScript, gzipped | 180.7 kB (budget 200 kB, enforced in CI) |
 | Accessibility (axe), light and dark | 0 violations in 26 states, enforced in CI |
+| Screen reader (NVDA 2026.3), live site | All 11 checklist items announced; 2 problems found and fixed |
 
 The 10,000-block note misses both of my targets (1.5 s to open, 50 ms per keystroke). The editor renders the whole document, and fixing that would mean a paged editor or a different one. The numbers are published as they are.
 
@@ -69,6 +70,17 @@ A production test runs against the live site: two browsers sign in to a throwawa
 
 Deleting an account was harder than it looked. The obvious order, delete the rows and then disconnect everyone, brings the data back: an open document saves itself again when its last connection closes. So the server first stops saving that workspace's documents, then closes the connections. It waits until the documents have left memory and running saves have finished, and only then deletes them. A test deletes an account while a guest is still connected and checks that every row is gone.
 
+## Listening with a screen reader
+
+axe checks the markup, but not what a blind user actually hears. So NVDA, the free Windows screen reader, went through the app on the live site. It was driven by Guidepup, which presses keys the way a user does and records every phrase NVDA speaks. The checklist covered the start page, the sidebar, a new note, the editor, the sync status, moving a board card with the keyboard, version history, sharing, search, a view-only note and sign-in errors. NVDA announced each one correctly: for example "Notes, navigation landmark, list, with 1 item, Trip plan, link, current page", and "Dropped Ship it in column Done, position 1 of 1."
+
+It also caught two problems that every other test had passed:
+
+- **"Version restored" was never spoken.** Closing the history dialog moves focus back to its button, and NVDA cancels whatever it was about to say when focus moves. The message now appears half a second after the dialog closes, and NVDA reads it.
+- **Moving a card was too talkative.** NVDA read the card's full instructions again after every arrow key. While a card is lifted, it now says only the new position.
+
+The run is a machine listening, not a person, and only in Chrome. Everything NVDA said is saved in the repository with the results.
+
 ## What didn't work
 
 - **Large documents.** The 10,000-block targets were missed, as above. Lazy-loading the note and board pages kept the first load small, but the editor itself is the limit.
@@ -77,4 +89,4 @@ Deleting an account was harder than it looked. The obvious order, delete the row
 
 ## What's next
 
-Apart from a manual screen-reader pass with NVDA, which is still to do, the plan is complete. The next things I'd build are a paged editor for very large notes, and re-keying for board positions, which grow by about one character for every fifteen cards added at the same end of a column.
+The plan is complete. The next things I'd build are a paged editor for very large notes, and re-keying for board positions, which grow by about one character for every fifteen cards added at the same end of a column.
