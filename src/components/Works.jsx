@@ -19,6 +19,13 @@ const LiveIcon = () => (
   </svg>
 );
 
+// Plays the project's demo video; a triangle, drawn inline like LiveIcon.
+const PlayIcon = ({ className = "w-1/2 h-1/2", fill = "white" }) => (
+  <svg viewBox='0 0 24 24' className={className} fill={fill} aria-hidden='true'>
+    <path d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z' />
+  </svg>
+);
+
 const CardLink = ({ href, label, children }) => (
   <a
     href={href}
@@ -41,6 +48,8 @@ const ProjectCard = ({
   label,
   live_link,
   source_code_link,
+  demo_video_link,
+  demo_video_length,
 }) => {
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.2, 0.75)}>
@@ -67,6 +76,11 @@ const ProjectCard = ({
               <span />
             )}
             <div className='flex gap-2'>
+              {demo_video_link && (
+                <CardLink href={demo_video_link} label={`Watch the ${name} demo video`}>
+                  <PlayIcon />
+                </CardLink>
+              )}
               {live_link && (
                 <CardLink href={live_link} label={`Open ${name} (live site)`}>
                   <LiveIcon />
@@ -88,6 +102,17 @@ const ProjectCard = ({
         <div className='mt-5'>
           <h3 className='text-heading font-bold text-[24px]'>{name}</h3>
           <p className='mt-2 text-secondary text-[14px]'>{description}</p>
+          {demo_video_link && (
+            <a
+              href={demo_video_link}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='mt-3 inline-flex items-center gap-2 text-[14px] font-semibold text-heading hover:underline underline-offset-4'
+            >
+              <PlayIcon className='w-4 h-4' fill='currentColor' />
+              Watch the demo{demo_video_length ? ` (${demo_video_length}, with sound)` : ""}
+            </a>
+          )}
         </div>
 
         <div className='mt-4 flex flex-wrap gap-2'>
@@ -163,7 +188,8 @@ const Works = () => {
           className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
         >
           Products I lead at Quikkred, and things I&apos;ve built on my own.
-          Use the buttons on each card to open the live site or the source code.
+          Use the buttons on each card to open the live site, the source code
+          or a narrated demo video.
         </motion.p>
       </div>
 

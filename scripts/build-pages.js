@@ -138,6 +138,9 @@ article pre code{background:none;border:0;padding:0;font-size:14px;color:var(--c
 article table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
 article th,article td{border:1px solid var(--border);padding:8px 12px;text-align:left}
 article hr{border:0;border-top:1px solid var(--border);margin:40px 0}
+article figure{margin:0 0 28px}
+article video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:14px;background:#000}
+article figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .author{margin-top:56px;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:20px;display:flex;gap:20px;align-items:center}
 .author img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:top;flex-shrink:0}
 .author p{margin:0;color:var(--muted);font-size:15px}

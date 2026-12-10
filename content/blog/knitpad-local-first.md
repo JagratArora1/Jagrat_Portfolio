@@ -6,6 +6,11 @@ topic: Web
 ---
 Most collaborative apps keep the truth on a server. The browser shows a copy, and when the network drops the app goes read-only, or worse, accepts edits it later throws away. knitpad, a personal project of mine, turns that around. Every device keeps a full copy of its notes and boards, edits it instantly, saves it locally and syncs changes whenever there is a connection. Two people can rewrite the same paragraph on a plane and on a train, and when they land both copies end up identical, with no "conflict" dialog and nothing lost. You can try it at [knitpad.jagratarora.com](https://knitpad.jagratarora.com): it works with no account, and an account is only needed to sync or share.
 
+<figure>
+<video controls preload="metadata" playsinline poster="/videos/knitpad-demo.jpg" src="/videos/knitpad-demo.mp4"></video>
+<figcaption>A two-minute demo with sound, recorded by a script against the live site: the owner on the left, a guest with an edit link on the right. The voice is a local text-to-speech voice reading the captions, and the source code is on <a href="https://github.com/JagratArora1/knitpad">GitHub</a>.</figcaption>
+</figure>
+
 This post covers how it works, how I tested the claim that copies always converge, what the numbers were, and what didn't work.
 
 ## How it works

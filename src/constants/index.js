@@ -209,8 +209,10 @@ import {
   ];
 
   // Shown in two groups on the Projects section (`type`: "work" or "personal"),
-  // in this order. `label` is shown on the image. `live_link` and
-  // `source_code_link` are optional; work projects have private code.
+  // in this order. `label` is shown on the image. `live_link`,
+  // `source_code_link` and `demo_video_link` (a narrated video in
+  // public/videos, with `demo_video_length`) are optional; work projects
+  // have private code.
   const projects = [
     {
       type: "work",
@@ -278,6 +280,9 @@ import {
       ],
       image: knitpad,
       live_link: "https://knitpad.jagratarora.com/",
+      source_code_link: "https://github.com/JagratArora1/knitpad",
+      demo_video_link: "/videos/knitpad-demo.mp4",
+      demo_video_length: "2 min",
     },
     {
       type: "personal",
@@ -292,6 +297,8 @@ import {
       image: codewarden,
       live_link: "https://codewarden.jagratarora.com/",
       source_code_link: "https://github.com/JagratArora1/codewarden",
+      demo_video_link: "/videos/codewarden-demo.mp4",
+      demo_video_length: "3 min",
     },
     {
       type: "personal",
@@ -306,6 +313,8 @@ import {
       image: logo2,
       live_link: "https://meetai.jagratarora.com/",
       source_code_link: "https://github.com/JagratArora1/meetai",
+      demo_video_link: "/videos/meetai-demo.mp4",
+      demo_video_length: "3 min",
     },
     {
       type: "personal",
@@ -334,6 +343,8 @@ import {
       image: logo1,
       live_link: "https://infini.jagratarora.com/",
       source_code_link: "https://github.com/JagratArora1/ai-saas-platform",
+      demo_video_link: "/videos/infini-demo.mp4",
+      demo_video_length: "2 min",
     },
   ];
 
