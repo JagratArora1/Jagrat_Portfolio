@@ -27,6 +27,7 @@ import {
     portfolio,
     codewarden,
     knitpad,
+    latchkey,
     logo1,
     logo2,
   } from "../assets";
@@ -267,6 +268,19 @@ import {
         { name: "react-native", color: "pink-text-gradient" },
       ],
       image: finvox,
+    },
+    {
+      type: "personal",
+      name: "latchkey: Passkey-first Identity Provider",
+      description:
+        "An OAuth 2.1 and OpenID Connect provider with no passwords: passkeys with autofill, an email code or link as the fallback, TOTP and recovery codes. Authorization code with PKCE (S256) only, refresh-token rotation with reuse detection, signing keys encrypted at rest and rotated by the server, consent, and an audit log Postgres keeps append-only. Runs on Vercel and Neon; the admin console signs in through latchkey itself. A 150-threat STRIDE model and an RFC 9700 checklist map each rule to its code and tests.",
+      tags: [
+        { name: "oauth2.1", color: "blue-text-gradient" },
+        { name: "oidc", color: "green-text-gradient" },
+        { name: "passkeys", color: "pink-text-gradient" },
+      ],
+      image: latchkey,
+      live_link: "https://latchkey-demo.vercel.app/",
     },
     {
       type: "personal",
