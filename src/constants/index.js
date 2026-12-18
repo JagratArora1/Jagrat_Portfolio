@@ -273,7 +273,7 @@ import {
       type: "personal",
       name: "latchkey: Passkey-first Identity Provider",
       description:
-        "An OAuth 2.1 and OpenID Connect provider with no passwords: passkeys with autofill, an email code or link as the fallback, TOTP and recovery codes. Authorization code with PKCE (S256) only, refresh-token rotation with reuse detection, signing keys encrypted at rest and rotated by the server, consent, and an audit log Postgres keeps append-only. Runs on Vercel and Neon; the admin console signs in through latchkey itself. A 150-threat STRIDE model and an RFC 9700 checklist map each rule to its code and tests.",
+        "An OAuth 2.1 and OpenID Connect provider with no passwords: passkeys with autofill, an email code or link as the fallback, TOTP and recovery codes. Authorization code with PKCE (S256) only, refresh-token rotation with reuse detection, signing keys encrypted at rest and rotated by the server, consent, and an audit log Postgres keeps append-only. Runs on Vercel and Neon; the admin console signs in through latchkey itself. Checked with the OpenID Foundation's conformance suite (Basic, Config and logout plans), a 150-threat STRIDE model and an RFC 9700 checklist that maps each rule to its code and tests.",
       tags: [
         { name: "oauth2.1", color: "blue-text-gradient" },
         { name: "oidc", color: "green-text-gradient" },
@@ -281,6 +281,8 @@ import {
       ],
       image: latchkey,
       live_link: "https://latchkey-demo.vercel.app/",
+      demo_video_link: "/videos/latchkey-demo.mp4",
+      demo_video_length: "3 min",
     },
     {
       type: "personal",

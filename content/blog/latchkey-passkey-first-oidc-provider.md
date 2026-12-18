@@ -6,6 +6,11 @@ topic: Security
 ---
 Most apps treat sign-in as a black box. Clerk and better-auth turn it into a few lines of configuration, and two of my own apps use them. Inside the box is a lot of protocol work: matching redirect URIs exactly, checking PKCE, rotating refresh tokens and noticing when a stolen one comes back, rolling signing keys over without breaking anyone's tokens. latchkey, a personal project of mine, is an OAuth 2.1 and OpenID Connect provider that does that work in the open, in TypeScript, with no passwords anywhere. You can try it through a small example app at [latchkey-demo.vercel.app](https://latchkey-demo.vercel.app): create an account with an email address and a passkey, and the app's protected page shows the claims of the ID token it verified. The provider is at [latchkey.jagratarora.com](https://latchkey.jagratarora.com/.well-known/openid-configuration).
 
+<figure>
+<video controls preload="metadata" playsinline poster="/videos/latchkey-demo.jpg" src="/videos/latchkey-demo.mp4"></video>
+<figcaption>A three-minute demo with sound, recorded by a script against a local copy of latchkey, the example app and the admin console: passkey sign-up, consent, sign-in, refresh-token reuse caught and shown in the audit log, and the evidence. The voice is a local text-to-speech voice reading the captions.</figcaption>
+</figure>
+
 This post covers the design, the security decisions and what I learned. The D-numbers refer to the project's decision log, which records each choice with the alternatives.
 
 ## What it is
@@ -120,9 +125,15 @@ Writing them, and the security review that followed, found gaps that I then fixe
 
 ## Conformance
 
-Unit tests show that latchkey does what I read in the specs. The OpenID Foundation's conformance suite checks that reading from the outside. I'm running its Basic OP, Config OP and RP-initiated logout plans against the live issuer, and the results, with pass, warning, failure and skip counts and the exported logs, go here when the runs are done.
+Unit tests show that latchkey does what I read in the specs. The OpenID Foundation's conformance suite checks that reading from the outside. I ran three of its plans (suite version 5.3.5) in Docker on my own machine against the live issuer on 18 December 2026, with a Playwright script signing in through the real pages with a virtual passkey. This is a self-run, not a certification:
 
-<!-- CONFORMANCE-RESULTS: fill from latchkey/conformance/README.md -->
+| Plan | Modules | Pass | Warning | Fail | Skipped | Review |
+| --- | --- | --- | --- | --- | --- | --- |
+| Basic OP | 35 | 21 | 5 | 1 | 4 | 4 |
+| Config OP | 1 | 1 | 0 | 0 | 0 | 0 |
+| RP-initiated logout | 11 | 3 | 0 | 0 | 0 | 8 |
+
+The one failure is a choice, not a bug. The module sends an authorization request with neither PKCE nor a nonce and expects it to succeed. A latchkey client must use PKCE unless it opts out, and a client that opts out must send a nonce instead, because something has to stop an injected authorization code (RFC 9700 section 2.1.1). I kept the rule and recorded why (D-056). The warnings are deliberate too: the email address sits in the ID token on purpose, latchkey stores a name but not the other thirteen profile claims, and it issues no `acr` claim. "Review" modules pass once a person checks the screenshot the suite takes of an error or signed-out page; I checked them, but nobody from the OpenID Foundation has. Address and phone scopes and unsigned request objects aren't supported, so those modules were skipped. The exported logs, redacted, are in the repository with the steps to reproduce the run.
 
 ## Performance
 
@@ -147,6 +158,6 @@ The same CI pipeline runs the races that matter more than throughput on that rea
 
 ## What's next
 
-The conformance runs and load tests come first, then the open rows: concurrency tests on real Postgres, KEK rotation with an offline backup, and audience-restricted access tokens (their `aud` is the issuer today, so an outside API would need RFC 8707 resource indicators). The stretch goals are PAR, DPoP and dynamic client registration.
+Next are the threat model's open rows: KEK rotation with an offline backup, removing or replacing a TOTP factor, and audience-restricted access tokens (their `aud` is the issuer today, so an outside API would need RFC 8707 resource indicators). The stretch goals are PAR, DPoP and dynamic client registration.
 
 The lesson I'm keeping: a security claim is only as good as the test it points to. Writing the threat model with a test title on every row is what turned "I think that's handled" into a list of gaps I could fix.
