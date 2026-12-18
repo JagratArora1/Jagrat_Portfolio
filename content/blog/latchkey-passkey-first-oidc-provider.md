@@ -136,7 +136,7 @@ CI runs autocannon against the built server and a PostgreSQL 18.6 container on a
 
 There were no errors and no non-2xx answers. Each token request checks the client secret, inserts a token row, signs a JWT and writes an audit record. The benchmark raises the `/token` rate limit, because all its load comes from one address, but the limiter still runs and still writes its counters. These numbers are for one instance next to its database. On Vercel, every database call also pays the round trip to Neon.
 
-The same CI pipeline runs the races that matter more than throughput on that real Postgres: 50 parallel refreshes of one refresh token, and 50 parallel redemptions of one authorization code. Exactly one wins each time. That job also caught a real bug. The node-postgres pool had no `error` listener, so a database that dropped an idle connection (as Neon does when it suspends a compute) would have crashed the process.
+The same CI pipeline runs the races that matter more than throughput on that real Postgres: 50 parallel refreshes of one refresh token, and 50 parallel redemptions of one authorization code. Exactly one wins each time. That job also caught a real bug. The node-postgres pool had no `error` listener, so a database that dropped an idle connection (a compute restart, a network reset) would have crashed the process.
 
 ## What I learned
 
