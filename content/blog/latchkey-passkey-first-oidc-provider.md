@@ -126,9 +126,17 @@ Unit tests show that latchkey does what I read in the specs. The OpenID Foundati
 
 ## Performance
 
-Load tests with autocannon will cover discovery, the JWKS and the token endpoint, with the hardware recorded next to the numbers. Until they're in, the project has design targets only, and I don't quote targets as results.
+CI runs autocannon against the built server and a PostgreSQL 18.6 container on a GitHub-hosted runner: 2 vCPUs (AMD EPYC 9V45), 7.75 GiB, Node 24.22.1, 10 connections, 30 seconds per run after a warm-up. These are from one recorded run:
 
-<!-- PERFORMANCE-RESULTS -->
+| Endpoint | Maximum load | At a fixed rate |
+| --- | --- | --- |
+| Discovery | 14,349 req/s | 500 req/s: p99 4 ms |
+| JWKS | 15,385 req/s | 500 req/s: p99 12 ms |
+| Token (`client_credentials`) | 639 req/s | 100 req/s: p99 20 ms |
+
+There were no errors and no non-2xx answers. Each token request checks the client secret, inserts a token row, signs a JWT and writes an audit record. The benchmark raises the `/token` rate limit, because all its load comes from one address, but the limiter still runs and still writes its counters. These numbers are for one instance next to its database. On Vercel, every database call also pays the round trip to Neon.
+
+The same CI pipeline runs the races that matter more than throughput on that real Postgres: 50 parallel refreshes of one refresh token, and 50 parallel redemptions of one authorization code. Exactly one wins each time. That job also caught a real bug. The node-postgres pool had no `error` listener, so a database that dropped an idle connection (as Neon does when it suspends a compute) would have crashed the process.
 
 ## What I learned
 
