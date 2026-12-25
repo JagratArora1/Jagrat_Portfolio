@@ -34,6 +34,7 @@ import quikkredConnect from "./projects/quikkred-connect.webp";
 import portfolio from "./projects/portfolio.webp";
 import codewarden from "./projects/codewarden.svg";
 import knitpad from "./projects/knitpad.webp";
+import ferrokv from "./projects/ferrokv.webp";
 import latchkey from "./projects/latchkey.webp";
 
 // import meta from "./company/meta.png";
@@ -65,6 +66,7 @@ export {
   c,
   codewarden,
   knitpad,
+  ferrokv,
   latchkey,
   logo1,
   logo,
