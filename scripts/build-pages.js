@@ -139,6 +139,7 @@ article table{border-collapse:collapse;width:100%;font-size:15px;display:block;o
 article th,article td{border:1px solid var(--border);padding:8px 12px;text-align:left}
 article hr{border:0;border-top:1px solid var(--border);margin:40px 0}
 article figure{margin:0 0 28px}
+article figure img{display:block;max-width:100%;height:auto;border-radius:12px}
 article video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:14px;background:#000}
 article figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .author{margin-top:56px;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:20px;display:flex;gap:20px;align-items:center}
