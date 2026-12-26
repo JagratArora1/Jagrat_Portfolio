@@ -1,112 +1,72 @@
-// Page-wide effects: smooth scrolling, a scroll progress bar, a soft glow that
-// follows the mouse, and a back-to-top button. None of them render content, so
-// they are safe to leave out of the prerendered HTML.
-import { useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-} from "motion/react";
+// Page-wide behaviour: smooth scrolling, and the scroll-driven 3D transforms.
+import { useEffect } from "react";
 
-import { scrollToTop, startSmoothScroll } from "../smoothScroll";
+import { startSmoothScroll } from "../smoothScroll";
+import { input, prefersReducedMotion } from "../stage/input";
+import { clamp } from "../stage/math";
 
 export const SmoothScroll = () => {
   useEffect(() => startSmoothScroll(), []);
   return null;
 };
 
-export const ScrollProgress = () => {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 30,
-    restDelta: 0.001,
-  });
-  return <motion.div aria-hidden='true' className='scroll-progress' style={{ scaleX }} />;
-};
-
-// Only for a real mouse, and not for visitors who prefer reduced motion.
-export const CursorGlow = () => {
-  const ref = useRef(null);
-
+// Writes how far things have opened into CSS variables; src/index.css turns
+// them into movement:
+//   [data-open]    --open  0 when it enters at the bottom, 1 once well in view
+//   [data-pinned]  --p     0 to 1 through a section taller than the window
+//   <html>         --page  0 to 1 through the whole page
+// The CSS defaults are the finished state, so the page is complete without
+// JavaScript and for visitors who prefer reduced motion.
+export const ScrollEffects = () => {
   useEffect(() => {
-    const element = ref.current;
-    const fineMouse = window.matchMedia("(pointer: fine)").matches;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!element || !fineMouse || reduceMotion) return undefined;
+    const root = document.documentElement;
+    const still = prefersReducedMotion();
+    const openers = still ? [] : [...document.querySelectorAll("[data-open]")];
+    const pinned = still ? [] : [...document.querySelectorAll("[data-pinned]")];
+    const last = new Map();
+    const write = (element, name, value) => {
+      const rounded = Math.round(value * 1000) / 1000;
+      if (last.get(element) === rounded) return;
+      last.set(element, rounded);
+      element.style.setProperty(name, rounded);
+    };
 
     let frame = 0;
-    let x = 0;
-    let y = 0;
-    const onMove = (event) => {
-      x = event.clientX;
-      y = event.clientY;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        element.style.setProperty("--x", `${x}px`);
-        element.style.setProperty("--y", `${y}px`);
-        element.style.opacity = "1";
+    const update = () => {
+      frame = 0;
+      const height = window.innerHeight;
+      const openRects = openers.map((element) => element.getBoundingClientRect());
+      const pinnedRects = pinned.map((element) => element.getBoundingClientRect());
+      const distance = root.scrollHeight - height;
+      write(root, "--page", distance > 0 ? clamp(window.scrollY / distance) : 0);
+      openers.forEach((element, i) => {
+        write(element, "--open", clamp((height * 0.96 - openRects[i].top) / (height * 0.5)));
+      });
+      pinned.forEach((element, i) => {
+        write(element, "--p", clamp(-pinnedRects[i].top / Math.max(1, pinnedRects[i].height - height)));
       });
     };
-    const onLeave = () => {
-      element.style.opacity = "0";
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const onPointer = (event) => {
+      if (event.pointerType !== "mouse") return;
+      input.px = (event.clientX / window.innerWidth) * 2 - 1;
+      input.py = -((event.clientY / window.innerHeight) * 2 - 1);
+      root.style.setProperty("--mx", input.px.toFixed(3));
+      root.style.setProperty("--my", input.py.toFixed(3));
     };
 
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    if (!still) window.addEventListener("pointermove", onPointer, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("pointermove", onPointer);
     };
   }, []);
-
-  return <div ref={ref} aria-hidden='true' className='cursor-glow' />;
-};
-
-export const BackToTop = () => {
-  const { scrollY } = useScroll();
-  const [visible, setVisible] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (value) => {
-    setVisible(value > window.innerHeight * 1.2);
-  });
-
-  return (
-    <AnimatePresence>
-      {visible && (
-        <motion.button
-          key='back-to-top'
-          type='button'
-          aria-label='Back to top'
-          onClick={scrollToTop}
-          initial={{ opacity: 0, scale: 0.6, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.6, y: 16 }}
-          whileHover={{ y: -4 }}
-          whileTap={{ scale: 0.9 }}
-          className='fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full green-pink-gradient p-px shadow-card'
-        >
-          <span className='flex w-full h-full items-center justify-center rounded-full bg-tertiary text-heading'>
-            <svg
-              width='18'
-              height='18'
-              viewBox='0 0 24 24'
-              fill='none'
-              stroke='currentColor'
-              strokeWidth='2.5'
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              aria-hidden='true'
-            >
-              <path d='M12 19V5M5 12l7-7 7 7' />
-            </svg>
-          </span>
-        </motion.button>
-      )}
-    </AnimatePresence>
-  );
+  return null;
 };

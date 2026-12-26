@@ -9,7 +9,7 @@ import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
 const STORAGE_KEY = "theme";
-const THEME_COLORS = { dark: "#050816", light: "#f7f5ff" };
+const THEME_COLORS = { dark: "#0c2a30", light: "#cbd6d7" };
 
 const listeners = new Set();
 const subscribe = (listener) => {

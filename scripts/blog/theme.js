@@ -33,7 +33,7 @@
 
   const apply = (theme) => {
     root.dataset.theme = theme;
-    meta?.setAttribute("content", theme === "light" ? "#f7f5ff" : "#050816");
+    meta?.setAttribute("content", theme === "light" ? "#cbd6d7" : "#0c2a30");
     try {
       localStorage.setItem("theme", theme);
     } catch {

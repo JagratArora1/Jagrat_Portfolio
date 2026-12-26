@@ -73,9 +73,8 @@ import {
     },
   ];
 
-  // Each technology is drawn as its own 3D ball, and every ball is a separate
-  // WebGL context. Browsers allow about 16 per page and the hero, Earth and
-  // stars use 3, so keep this list at 12 or fewer.
+  // Medallions on the 3D carousel (src/stage/Carousel.jsx). They are sized for
+  // 12; with many more, make them smaller there or they overlap.
   const technologies = [
     {
       name: "TypeScript",
