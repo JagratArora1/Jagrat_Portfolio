@@ -72,7 +72,7 @@ I also killed the leader 20 times. The next write went through after 709 ms in t
 
 ## What's next
 
-ferrokv has run on macOS, and its tests also run on Linux; I haven't tried Windows. Next come fuzzing for the parsers and authentication between nodes, which don't check each other's identity today, so a cluster belongs on a private network.
+ferrokv has run on macOS, and its tests also run on Linux; I haven't tried Windows. Next come fuzzing for the parsers and authentication between nodes, which don't check each other's identity today, so a cluster belongs on a private network. The code is [on GitHub](https://github.com/JagratArora1/ferrokv).
 
 To try the simulator yourself, open [the full version](https://ferrokv.jagratarora.com/sim), cut off the leader, write to it, and heal the network. The write disappears, because the leader never had a majority, and no client was ever told that it succeeded.
 

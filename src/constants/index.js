@@ -281,6 +281,7 @@ import {
       ],
       image: ferrokv,
       live_link: "https://ferrokv.jagratarora.com/",
+      source_code_link: "https://github.com/JagratArora1/ferrokv",
       demo_video_link: "/videos/ferrokv-demo.mp4",
       demo_video_length: "3 min",
     },
