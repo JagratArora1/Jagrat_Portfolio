@@ -1,34 +1,32 @@
-import { About, Contact, Experience, Feedbacks, Footer, Hero, Navbar, Tech, Works, StarsCanvas } from './components' ;
-import { BackToTop, CursorGlow, ScrollProgress, SmoothScroll } from './components/Effects';
+import About from './components/About'
+import Contact from './components/Contact'
+import { ScrollEffects, SmoothScroll } from './components/Effects'
+import Experience from './components/Experience'
+import Feedbacks from './components/Feedbacks'
+import Footer from './components/Footer'
+import Hero from './components/Hero'
+import Navbar from './components/Navbar'
+import StageLoader from './components/StageLoader'
+import Tech from './components/Tech'
+import Works from './components/Works'
 
-const App = () => {
-  return (
-    // overflow-x-clip: elements that slide in from the side (e.g. the photo in
-    // About) start off-screen; without it they widen the page on phones.
-    <div className="relative z-0 bg-primary transition-colors duration-500 overflow-x-clip">
-      <SmoothScroll />
-      <ScrollProgress />
-      <CursorGlow />
-      {/* Navbar is position:fixed, so it sits outside the hero wrapper without moving. */}
-      <Navbar />
-      <main>
-        <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-          <Hero />
-        </div>
-        <About />
-        <Experience />
-        <Tech />
-        <Works />
-        <Feedbacks />
-        <div className="relative z-0">
-          <Contact />
-          <Footer />
-          <StarsCanvas />
-        </div>
-      </main>
-      <BackToTop />
-    </div>
-  )
-}
+const App = () => (
+  <>
+    <SmoothScroll />
+    <ScrollEffects />
+    <StageLoader />
+    <Navbar />
+    <main>
+      <Hero />
+      <About />
+      <Experience />
+      <Tech />
+      <Works />
+      <Feedbacks />
+      <Contact />
+    </main>
+    <Footer />
+  </>
+)
 
 export default App

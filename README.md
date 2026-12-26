@@ -27,7 +27,16 @@ Requires Node.js 20.19+ or 22.12+.
 3. `scripts/prerender.js` renders the app to HTML and writes it into `dist/index.html`, then removes `dist-server/`.
 4. `scripts/build-pages.js` builds the static pages from `content/`: the blog, the About page, `llms.txt` and `llms-full.txt` (see below).
 
-The deployed page therefore contains its full text up front, so search engines and link previews see it without running JavaScript. In the browser, `src/main.jsx` hydrates that HTML. The 3D scenes are loaded separately (`src/components/canvas/index.jsx`), and the ones below the fold are only created when scrolled near.
+The deployed page therefore contains its full text up front, so search engines and link previews see it without running JavaScript. In the browser, `src/main.jsx` hydrates that HTML. The 3D scene is loaded separately (`src/components/StageLoader.jsx`), after the text and links work.
+
+## The 3D stage
+
+The site is a vault: the door unlocks as you scroll, and every section is something inside it. One WebGL scene (`src/stage/`) is fixed behind the whole page.
+
+- **Slots**: each object is drawn exactly where an empty `<div data-slot="…">` sits in the page (`src/stage/layout.js`), so CSS alone controls the layout on every screen size.
+- **Objects**: `Door.jsx` (hero), `Tunnel.jsx` (corridor of deposit boxes), `Lock.jsx` (a working pin-tumbler lock beside Work Experience), `Carousel.jsx` (technologies), `TwoKeys.jsx` (testimonials) and `Models.jsx` (the PC and the planet).
+- **CSS 3D**: `ScrollEffects` in `src/components/Effects.jsx` writes `--open` (elements with `data-open`) and `--p` (`data-pinned`) from the scroll position, and `src/index.css` turns them into the project lids, service wheels and unfolding plates. The defaults are the finished state, so nothing is hidden without JavaScript.
+- **Colours**: `src/stage/palette.js`; `wall` must match `--bg` in `src/index.css`.
 
 ## Search and sharing metadata
 
@@ -47,7 +56,7 @@ AI assistants answer questions about a person from their web search results (Cha
 
 ## Content
 
-Projects, experience, skills and testimonials live in `src/constants/index.js`. Keep the skills list at 12 or fewer: each skill is its own 3D canvas, and browsers cap WebGL contexts per page at about 16.
+Projects, experience, skills and testimonials live in `src/constants/index.js`. The skills carousel is sized for 12 technologies.
 
 ## Blog
 
@@ -66,11 +75,11 @@ topic: Encryption
 
 ## Light and dark mode
 
-The theme is the `data-theme` attribute on `<html>`, and every colour comes from CSS variables in `src/index.css` (dark values in `@theme`, light overrides under `:root[data-theme="light"]`). Use `text-heading` for main text instead of `text-white`, so it switches too. Visitors switch by pulling the lamp's string in the navbar (`src/components/LampToggle.jsx`; on the blog, `scripts/blog/theme.js`), and the choice is saved in `localStorage`.
+The theme is the `data-theme` attribute on `<html>`, and every colour comes from CSS variables in `src/index.css` (dark values under `:root`, light overrides under `:root[data-theme="light"]`); the 3D scene has its own pair in `src/stage/palette.js`. Visitors switch by pulling the lamp's string at the top right (`src/components/LampToggle.jsx`; on the blog, `scripts/blog/theme.js`), and the choice is saved in `localStorage`.
 
 A small inline script in `index.html` applies the saved choice before the first paint. The Content-Security-Policy in `vercel.json` allows it by its SHA-256 hash, so if you change the script, update the hash; the build fails with the new value if they don't match.
 
-Smooth scrolling uses [Lenis](https://github.com/darkroomengineering/lenis) (`src/smoothScroll.js`); the scroll progress bar, cursor glow and back-to-top button are in `src/components/Effects.jsx`. All motion is reduced for visitors who ask for it in their system settings.
+Smooth scrolling uses [Lenis](https://github.com/darkroomengineering/lenis) (`src/smoothScroll.js`); scroll progress is the dial on the navigation bar (`src/components/Navbar.jsx`), next to the back-to-top button. All motion is reduced for visitors who ask for it in their system settings.
 
 ## Credits
 

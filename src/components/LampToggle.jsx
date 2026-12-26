@@ -134,8 +134,8 @@ const LampToggle = () => {
         >
           <defs>
             <linearGradient id='lamp-shade' x1='0' y1='0' x2='1' y2='1'>
-              <stop offset='0' stopColor='#b08cff' />
-              <stop offset='1' stopColor='#6a3be0' />
+              <stop offset='0' stopColor='#ff8a63' />
+              <stop offset='1' stopColor='#c93412' />
             </linearGradient>
             <radialGradient id='lamp-light'>
               <stop offset='0' stopColor='#ffe9a6' stopOpacity='0.9' />
@@ -148,7 +148,7 @@ const LampToggle = () => {
           <rect x='23' y='17' width='10' height='8' rx='2' fill='var(--lamp-cable)' />
           <circle ref={bulbRef} className='lamp-bulb' cx='28' cy='47' r='6' />
           <path d='M21 24h14l15 21c-6 4-38 4-44 0z' fill='url(#lamp-shade)' />
-          <path d='M7 45c6 3.2 36 3.2 42 0' stroke='#d9c8ff' strokeOpacity='0.6' strokeWidth='1.5' fill='none' />
+          <path d='M7 45c6 3.2 36 3.2 42 0' stroke='#ffe0d3' strokeOpacity='0.6' strokeWidth='1.5' fill='none' />
         </svg>
 
         {/* The string comes out from under the shade; the box clips its top. */}
@@ -168,7 +168,7 @@ const LampToggle = () => {
             className='group pointer-events-auto absolute left-0 -top-10 w-6 h-[86px] flex flex-col items-center cursor-grab active:cursor-grabbing outline-none'
           >
             <span className='lamp-cord-line w-[2px] h-[70px] rounded-full' />
-            <span className='w-3 h-3 -mt-px rounded-full bg-[#915eff] ring-2 ring-[#c9b3ff]/40 transition-transform group-hover:scale-125 group-focus-visible:ring-4 group-focus-visible:ring-[#915eff]/60' />
+            <span className='w-3 h-3 -mt-px rounded-full bg-[#ff5630] ring-2 ring-[#ffb39f]/50 transition-transform group-hover:scale-125 group-focus-visible:ring-4 group-focus-visible:ring-[#ff5630]/60' />
           </motion.button>
         </div>
 

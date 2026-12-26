@@ -1,45 +1,27 @@
-import { motion } from "motion/react"
-import { styles } from "../styles"
-import { ComputersCanvas } from "./canvas"
+import { dragToSpin } from "../stage/input";
 
-const Hero = () => {
-  return (
-    <section className="relative w-full h-screen mx-auto">
-      <div className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5`}>
-        <div className="flex flex-col justify-center items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-[#915eff]" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient hero-line" />
-        </div>
-        <div>
-          <h1 className={styles.heroHeadText}>
-            {/* eslint-disable-next-line react/no-unescaped-entities */}
-            Hi, I'm <span className="text-shimmer">Jagrat Arora</span>
-          </h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100 hero-rise`}>
-            Full-stack developer building secure fintech<br className="sm:block hidden" /> products for web and mobile.
-          </p>
-        </div>
-      </div>
-      <ComputersCanvas />
-      <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-start">
-        <a href="#about" aria-label="Scroll to About section">
-          <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
-            <motion.div 
-              animate={{
-                y: [0, 24, 0]
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop"
-              }}
-              className="w-3 h-3 rounded-full bg-secondary mb-1"
-            />
-          </div>
-        </a>
-      </div>
-    </section>
-  )
-}
+const spin = dragToSpin("door", 0.004);
 
-export default Hero
+// Pinned while the vault door opens (src/stage/Door.jsx) and the visitor goes
+// through it to the computer inside.
+const Hero = () => (
+  <section className='hero' data-pinned>
+    <div className='hero-pin'>
+      <div data-slot='door' className='hero-door' {...spin} />
+      <div data-slot='computer' className='hero-computer' />
+      <div className='hero-text'>
+        <h1>
+          <span>Hi, I&apos;m</span> <strong>Jagrat Arora</strong>
+        </h1>
+        <p>Full-stack developer building secure fintech products for web and mobile.</p>
+      </div>
+      <a className='hero-cue' href='#about' aria-label='Scroll to About section'>
+        <svg viewBox='0 0 24 24' width='26' height='26' fill='none' stroke='currentColor' strokeWidth='2.2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+          <path d='M12 5v14M5 12l7 7 7-7' />
+        </svg>
+      </a>
+    </div>
+  </section>
+);
+
+export default Hero;
