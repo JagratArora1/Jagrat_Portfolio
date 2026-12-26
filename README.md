@@ -36,6 +36,7 @@ The site is a vault: the door unlocks as you scroll, and every section is someth
 - **Slots**: each object is drawn exactly where an empty `<div data-slot="…">` sits in the page (`src/stage/layout.js`), so CSS alone controls the layout on every screen size.
 - **Objects**: `Door.jsx` (hero), `Tunnel.jsx` (corridor of deposit boxes), `Lock.jsx` (a working pin-tumbler lock beside Work Experience), `Carousel.jsx` (technologies), `TwoKeys.jsx` (testimonials) and `Models.jsx` (the PC and the planet).
 - **CSS 3D**: `ScrollEffects` in `src/components/Effects.jsx` writes `--open` (elements with `data-open`) and `--p` (`data-pinned`) from the scroll position, and `src/index.css` turns them into the project lids, service wheels and unfolding plates. The defaults are the finished state, so nothing is hidden without JavaScript.
+- **First load**: until the scene has been drawn, the hero shows a still of the door (`src/assets/door-dark.webp`, `door-light.webp`). If you change the door or its colours, capture new ones.
 - **Colours**: `src/stage/palette.js`; `wall` must match `--bg` in `src/index.css`.
 
 ## Search and sharing metadata

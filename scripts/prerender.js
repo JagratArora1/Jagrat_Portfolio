@@ -18,7 +18,14 @@ if (!template.includes(marker)) {
 }
 
 const appHtml = await render()
-fs.writeFileSync(indexFile, template.replace(marker, () => `<div id="root">${appHtml}</div>`))
+// Start downloading the 3D scene with the page instead of after the main script
+// has run (it is a dynamic import, so the browser can't see it in the HTML).
+const stage = fs.readdirSync(path.join(root, 'dist', 'assets')).find((file) => /^Stage-.*\.js$/.test(file))
+if (!stage) throw new Error('prerender: the 3D scene chunk (Stage-*.js) was not found in dist/assets')
+const html = template
+  .replace('</head>', () => `  <link rel="modulepreload" crossorigin href="/assets/${stage}">\n  </head>`)
+  .replace(marker, () => `<div id="root">${appHtml}</div>`)
+fs.writeFileSync(indexFile, html)
 fs.rmSync(serverDir, { recursive: true, force: true })
 
 console.log(`prerender: wrote ${(appHtml.length / 1024).toFixed(1)} kB of HTML into dist/index.html`)

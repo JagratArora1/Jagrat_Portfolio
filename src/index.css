@@ -28,6 +28,7 @@
   --lamp-cord: #a9c1c4;
   --lamp-bulb: #35565c;
   --lamp-glow: 0;
+  --door: url("./assets/door-dark.webp");
 
   /* Finished state of the scroll-driven movement (src/components/Effects.jsx) */
   --open: 1;
@@ -58,6 +59,7 @@
   --lamp-cord: #55747a;
   --lamp-bulb: #ffe28c;
   --lamp-glow: 1;
+  --door: url("./assets/door-light.webp");
 }
 
 @layer base {
@@ -105,7 +107,19 @@
   background: var(--bg);
   pointer-events: none;
 }
-.stage-canvas { transition: opacity 0.9s ease; }
+/* The door's still picture lies exactly over the 3D door and fades out once the
+   scene has been drawn (FirstFrames in src/stage/Stage.jsx). */
+.stage-canvas { opacity: 0; transition: opacity 0.3s ease; }
+:root[data-stage="ready"] .stage-canvas { opacity: 1; }
+.hero-poster {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  background: var(--door) 50% / 100% 100% no-repeat;
+  opacity: calc(1 - var(--p) * 4);
+  transition: opacity 0.5s ease 0.25s, visibility 0s 0.75s;
+}
+:root[data-stage="ready"] .hero-poster { opacity: 0; visibility: hidden; }
 [data-slot] { pointer-events: none; }
 .hero-door, .tech-stage, .contact-planet {
   pointer-events: auto !important;

@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unknown-property, react/prop-types */
-import { Component, Suspense, useMemo, useRef, useState } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, PerformanceMonitor, Preload } from "@react-three/drei";
 
@@ -7,7 +7,7 @@ import { useTheme } from "../theme";
 import Carousel from "./Carousel";
 import Door from "./Door";
 import Lock from "./Lock";
-import { Computer, Planet } from "./Models";
+import { AfterComputer, Computer, Planet } from "./Models";
 import Tunnel from "./Tunnel";
 import TwoKeys from "./TwoKeys";
 import { input, prefersReducedMotion } from "./input";
@@ -36,6 +36,18 @@ const Momentum = () => {
       input.velocity[name] *= Math.exp(-delta * 3);
     }
   });
+  return null;
+};
+
+// Tells the page once the scene has really been drawn, so the still picture of
+// the door (.hero-poster in src/index.css) can make way for it.
+const FirstFrames = () => {
+  const frames = useRef(0);
+  useFrame(() => {
+    frames.current += 1;
+    if (frames.current === 3) document.documentElement.dataset.stage = "ready";
+  });
+  useEffect(() => () => delete document.documentElement.dataset.stage, []);
   return null;
 };
 
@@ -85,37 +97,41 @@ const Stage = () => {
   const colors = palettes[theme];
   const [still] = useState(prefersReducedMotion);
   const [dpr, setDpr] = useState(() => Math.min(window.devicePixelRatio, 1.75));
-  const [ready, setReady] = useState(false);
 
   return (
     <StageBoundary>
       <Canvas
         className="stage-canvas"
-        style={{ opacity: ready ? 1 : 0 }}
         dpr={dpr}
         camera={{ position: [0, 0, 0], fov: FOV, near: 0.1, far: 60 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
         resize={{ scroll: false }}
-        onCreated={() => setReady(true)}
       >
         {/* Slower devices get a lower resolution instead of dropped frames. */}
         <PerformanceMonitor onDecline={() => setDpr((value) => Math.max(1, value - 0.35))} />
         <color attach="background" args={[colors.wall]} />
         <fog attach="fog" args={[colors.fog, 7, 34]} />
         <Studio colors={colors} theme={theme} />
+        <FirstFrames />
         <Momentum />
         <Tunnel colors={colors} still={still} />
         <Dust colors={colors} still={still} />
-        <Door colors={colors} />
+        <Door colors={colors} still={still} />
         <Lock colors={colors} />
         <Carousel colors={colors} still={still} />
         <TwoKeys colors={colors} />
         <Suspense fallback={null}>
+          {/* One after the other, so the PC, which is seen first, isn't slowed
+              down by the planet's download. <Preload> prepares everything on
+              the GPU, so scrolling doesn't stall when an object is first seen. */}
           <Computer still={still} />
-          <Planet colors={colors} still={still} />
-          {/* Prepares everything on the GPU now, so scrolling doesn't stall
-              when an object is first seen. */}
           <Preload all />
+          <AfterComputer>
+            <Suspense fallback={null}>
+              <Planet colors={colors} still={still} />
+              <Preload all />
+            </Suspense>
+          </AfterComputer>
         </Suspense>
       </Canvas>
     </StageBoundary>

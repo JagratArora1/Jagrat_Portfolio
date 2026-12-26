@@ -7,7 +7,11 @@ const spin = dragToSpin("door", 0.004);
 const Hero = () => (
   <section className='hero' data-pinned>
     <div className='hero-pin'>
-      <div data-slot='door' className='hero-door' {...spin} />
+      <div data-slot='door' className='hero-door' {...spin}>
+        {/* A still of the door, shown until the 3D one is ready (and instead of
+            it where WebGL isn't available) */}
+        <div className='hero-poster' />
+      </div>
       <div data-slot='computer' className='hero-computer' />
       <div className='hero-text'>
         <h1>

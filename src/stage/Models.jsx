@@ -22,6 +22,12 @@ const useUnitModel = (url) => {
   }, [scene, url]); // eslint-disable-line react-hooks/exhaustive-deps
 };
 
+// Renders its children once the PC has loaded, so their downloads start after it.
+export const AfterComputer = ({ children }) => {
+  useGLTF("/desktop_pc/scene.glb");
+  return children;
+};
+
 const Unit = ({ model }) => (
   <group scale={model.scale}>
     <primitive object={model.scene} position={model.centre.clone().negate()} />

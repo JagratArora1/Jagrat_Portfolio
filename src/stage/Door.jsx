@@ -47,7 +47,7 @@ const Dial = ({ inner, outer, z, texture, colors, dialRef }) => {
   );
 };
 
-const Door = ({ colors }) => {
+const Door = ({ colors, still }) => {
   const root = useRef();
   const hinge = useRef();
   const outerDial = useRef();
@@ -104,7 +104,7 @@ const Door = ({ colors }) => {
       -DEPTH + through * (DEPTH + scale * 0.5)
     );
 
-    const idle = clock.elapsedTime * 0.05 * (1 - aligned);
+    const idle = still ? 0 : clock.elapsedTime * 0.05 * (1 - aligned);
     outerDial.current.rotation.z = (1 - aligned) * 2.3 + idle + input.spin.door;
     innerDial.current.rotation.z = -(1 - aligned) * 3.4 - idle * 1.7 - input.spin.door * 1.6;
     wheel.current.rotation.z = -unlocked * Math.PI * 1.5 + input.spin.door * 0.8;
