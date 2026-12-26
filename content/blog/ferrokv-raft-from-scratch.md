@@ -2,6 +2,7 @@
 title: ferrokv: Raft from scratch, and two bugs that 10,000 green seeds missed
 description: How I built ferrokv, a Redis-compatible store in Rust on my own Raft, and what deterministic simulation did and did not catch.
 date: 2026-12-25
+updated: 2026-12-26
 topic: Distributed systems
 ---
 ferrokv, a personal project of mine, is a key-value store in Rust that speaks the Redis protocol and copies every write to three or five machines with Raft. The Raft is written from scratch, with no consensus library. You can break it at [ferrokv.jagratarora.com](https://ferrokv.jagratarora.com): the five drops of black liquid on the opening screen are the real Raft code, compiled to WebAssembly. Kill the leader and the others elect a new one. This three-minute video shows the whole project, with sound and captions:
@@ -50,7 +51,21 @@ A simulator can't test the parts it replaces, so a second tool runs five real se
 
 The hard part is a request that times out. The write may have happened, may still happen, or may never happen, and the checker has to allow for all three. Guessing hides bugs or invents them.
 
-One five-minute run recorded 39,770 operations, 414 of them with an unknown outcome. The history was linearizable.
+One five-minute run recorded 39,770 operations, 414 of them with an unknown outcome. The history was linearizable. So were the other 13 runs I recorded, 232,638 operations in all.
+
+## Can that test fail?
+
+A test that always passes proves nothing. So I planted one bug at a time in a copy of the code and ran the same tool against it:
+
+| Planted bug | Result |
+| --- | --- |
+| A follower answers reads without asking the leader | caught in the first run |
+| A leader commits a write that only it has on disk | caught in the first run |
+| A leader answers reads without checking that it still leads | missed in all 7 runs |
+
+I assumed the third was missed because a leader that loses its majority steps down quickly. So I switched that off too, and three more runs still passed. The recorded history showed why: in the seconds when the old leader was wrong, only about three requests seemed to reach it, and all were writes, which got stuck. Nobody read the old value. With 40 clients instead of ten, one of two runs caught it.
+
+The simulator does catch this kind of bug, so I rely on it there. The [full analysis](https://github.com/JagratArora1/ferrokv/blob/main/docs/ANALYSIS.md) lists every run and what they can't show: everything ran on one laptop, and nobody pulled the plug.
 
 ## Numbers
 
@@ -70,9 +85,14 @@ The cost of a write is the disk. With sync on, macOS waits for the drive itself,
 
 I also killed the leader 20 times. The next write went through after 709 ms in the median and 962 ms at worst.
 
-## What's next
+## Added since the first version
 
-ferrokv has run on macOS, and its tests also run on Linux; I haven't tried Windows. Next come fuzzing for the parsers and authentication between nodes, which don't check each other's identity today, so a cluster belongs on a private network. The code is [on GitHub](https://github.com/JagratArora1/ferrokv).
+- **Fuzzing.** Four fuzz targets feed generated input to the parsers, client requests, messages between nodes and log recovery. They have found nothing so far.
+- **Authentication between nodes.** Nodes can prove to each other that they know a shared secret, and every message then carries a tag that shows it wasn't changed. It's optional, and nothing is encrypted, so a cluster still belongs on a private network.
+- **Joint consensus.** Several voting nodes can be replaced in one step.
+- **Reads from followers.** A follower can answer a read itself, after asking the leader how far it must have caught up. I haven't measured whether that makes reads faster.
+
+ferrokv has run on macOS, and its tests also run on Linux; I haven't tried Windows. The code is [on GitHub](https://github.com/JagratArora1/ferrokv).
 
 To try the simulator yourself, open [the full version](https://ferrokv.jagratarora.com/sim), cut off the leader, write to it, and heal the network. The write disappears, because the leader never had a majority, and no client was ever told that it succeeded.
 

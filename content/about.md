@@ -1,7 +1,7 @@
 ---
 title: About Jagrat Arora – Full-Stack Software Developer in Faridabad, India
 description: Jagrat Arora is a full-stack software developer at Quikkred in Faridabad, India, building secure fintech products. Experience, projects, skills and FAQs.
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 Jagrat Arora is a full-stack software developer based in Faridabad, Haryana, India. Since January 2026, Jagrat has worked at Quikkred, a digital lending platform in India, where Jagrat leads development of the website, loan management CRM and backend, the Quikkred Connect partner app, VIKAM and Finvox, and oversees the entire loan disbursement process. Jagrat builds secure fintech products for web and mobile with TypeScript, React, Next.js, React Native and Node.js, and writes about end-to-end encryption, security and AI.
 
@@ -47,7 +47,7 @@ Work projects at Quikkred (private code):
 
 Personal projects:
 
-- **ferrokv:** a Redis-compatible key-value store in Rust, replicated across 3 to 5 nodes by a Raft implementation written from scratch; tested with a deterministic simulator, a linearizability checker and a chaos harness that kills and partitions real processes. [Live 3D demo](https://ferrokv.jagratarora.com/) · [Simulator](https://ferrokv.jagratarora.com/sim) · [Source code](https://github.com/JagratArora1/ferrokv) · [Demo video](/videos/ferrokv-demo.mp4) · [Write-up](/blog/ferrokv-raft-from-scratch)
+- **ferrokv:** a Redis-compatible key-value store in Rust, replicated across 3 to 5 nodes by a Raft implementation written from scratch; tested with a deterministic simulator, a linearizability checker and a chaos harness that kills and partitions real processes, itself tested with planted bugs; the parsers are fuzzed, and nodes can authenticate each other. [Live 3D demo](https://ferrokv.jagratarora.com/) · [Simulator](https://ferrokv.jagratarora.com/sim) · [Source code](https://github.com/JagratArora1/ferrokv) · [Demo video](/videos/ferrokv-demo.mp4) · [Write-up](/blog/ferrokv-raft-from-scratch)
 - **latchkey:** a passkey-first OAuth 2.1 and OpenID Connect provider with no passwords, with the authorization code flow and PKCE only, refresh-token rotation with reuse detection, signing keys encrypted at rest and rotated by the server, consent, an append-only audit log and an admin console that signs in through latchkey itself; checked with the OpenID Foundation's conformance suite and documented with a STRIDE threat model and an RFC 9700 checklist. [Live demo](https://latchkey-demo.vercel.app/) · [Demo video](/videos/latchkey-demo.mp4) · [Write-up](/blog/latchkey-passkey-first-oidc-provider)
 - **knitpad:** local-first collaborative notes and kanban boards that work fully offline and merge every device's edits with CRDTs (Yjs), with live cursors, share links, version history and on-device search; tested with property tests, three-browser offline merges, axe and an NVDA screen-reader pass. [Live site](https://knitpad.jagratarora.com/) · [Source code](https://github.com/JagratArora1/knitpad) · [Demo video](/videos/knitpad-demo.mp4) · [Write-up](/blog/knitpad-local-first)
 - **codewarden:** an AI security reviewer for pull requests: scanners in a Docker sandbox, a model that triages every finding, and an evaluation on hand-labelled findings. [Live site](https://codewarden.jagratarora.com/) · [Source code](https://github.com/JagratArora1/codewarden) · [Demo video](/videos/codewarden-demo.mp4) · [Write-up](/blog/codewarden-ai-security-reviewer)

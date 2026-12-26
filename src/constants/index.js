@@ -273,7 +273,7 @@ import {
       type: "personal",
       name: "ferrokv: Redis-compatible Store on My Own Raft",
       description:
-        "A key-value store in Rust that speaks the Redis protocol and copies every write across 3 to 5 nodes with Raft written from scratch. A seeded simulator replays any failure exactly, and a chaos harness kills and partitions real processes, then checks that the clients' history is linearizable. After the leader is killed, writes resume in a median of 709 ms. The live site runs the real Raft core in 3D, compiled to WebAssembly: kill the leader and watch.",
+        "A key-value store in Rust that speaks the Redis protocol and copies every write across 3 to 5 nodes with Raft written from scratch. A seeded simulator replays any failure exactly, and a chaos harness kills and partitions real processes, then checks that the clients' history is linearizable; run against three planted consensus bugs, it caught two, and the write-up explains the miss. Fuzzed parsers, optional authentication between nodes, and joint consensus for membership changes. After the leader is killed, writes resume in a median of 709 ms. The live site runs the real Raft core in 3D, compiled to WebAssembly: kill the leader and watch.",
       tags: [
         { name: "rust", color: "blue-text-gradient" },
         { name: "raft", color: "green-text-gradient" },
