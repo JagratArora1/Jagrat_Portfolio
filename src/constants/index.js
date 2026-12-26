@@ -281,6 +281,8 @@ import {
       ],
       image: ferrokv,
       live_link: "https://ferrokv.jagratarora.com/",
+      demo_video_link: "/videos/ferrokv-demo.mp4",
+      demo_video_length: "3 min",
     },
     {
       type: "personal",

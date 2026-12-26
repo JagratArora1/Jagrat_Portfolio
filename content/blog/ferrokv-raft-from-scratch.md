@@ -4,7 +4,9 @@ description: How I built ferrokv, a Redis-compatible store in Rust on my own Raf
 date: 2026-12-25
 topic: Distributed systems
 ---
-ferrokv, a personal project of mine, is a key-value store in Rust that speaks the Redis protocol and copies every write to three or five machines with Raft. The Raft is written from scratch, with no consensus library. You can break it at [ferrokv.jagratarora.com](https://ferrokv.jagratarora.com): the five drops of black liquid on the opening screen are the real Raft code, compiled to WebAssembly. Kill the leader and the others elect a new one.
+ferrokv, a personal project of mine, is a key-value store in Rust that speaks the Redis protocol and copies every write to three or five machines with Raft. The Raft is written from scratch, with no consensus library. You can break it at [ferrokv.jagratarora.com](https://ferrokv.jagratarora.com): the five drops of black liquid on the opening screen are the real Raft code, compiled to WebAssembly. Kill the leader and the others elect a new one. This three-minute video shows the whole project, with sound and captions:
+
+<video controls preload="metadata" playsinline poster="/videos/ferrokv-demo.jpg" src="/videos/ferrokv-demo.mp4"></video>
 
 <figure>
 <img src="/images/ferrokv-dashboard.gif" width="1072" height="620" loading="lazy" alt="The dashboard of a five-node cluster. The leader is killed and another node takes over; the killed node restarts and catches up; the new leader is cut off, the others elect a third, and then the links are healed.">
@@ -70,7 +72,7 @@ I also killed the leader 20 times. The next write went through after 709 ms in t
 
 ## What's next
 
-ferrokv isn't finished. The cluster and the chaos runs still have to pass on Windows, and the first run against the real `redis-cli` isn't recorded yet. After that come fuzzing for the parsers and authentication between nodes, which don't check each other's identity today, so a cluster belongs on a private network.
+ferrokv has run on macOS, and its tests also run on Linux; I haven't tried Windows. Next come fuzzing for the parsers and authentication between nodes, which don't check each other's identity today, so a cluster belongs on a private network.
 
 To try the simulator yourself, open [the full version](https://ferrokv.jagratarora.com/sim), cut off the leader, write to it, and heal the network. The write disappears, because the leader never had a majority, and no client was ever told that it succeeded.
 
